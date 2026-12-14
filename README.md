@@ -2,9 +2,9 @@
 
 Ein kleines Browser-Spiel in **HTML, CSS und JavaScript**: Ein Ritter läuft durch ein Labyrinth aus Hecken, sammelt Schatztruhen und muss Goblins mit dem richtigen Wissen besiegen.
 
-Der Stil ist eine Mischung aus _Harvest Moon_ (gemütliche Pixelgrafik) und _Dungeons & Dragons_ (Ritter, Goblins, Schätze).
+![Screenshot vom Dungeon Game](images/screenshot.png)
 
-▶️ **Online spielen:** [rabytecell.github.io/Dungeon-Game](https://rabytecell.github.io/Dungeon-Game/)
+▶️ **Online spielen:** [rabytecell.github.io/Dungeon-Game](https://github.com/RaByteCell/Labyrith-Game)
 _(Link funktioniert, sobald GitHub Pages aktiviert ist)_
 
 ---
@@ -94,7 +94,7 @@ Keine Installation nötig:
 
 1. Projekt herunterladen oder klonen
    ```bash
-   git clone https://github.com/RaByteCell/Dungeon-Game.git
+   git clone https://github.com/RaByteCell/Labyrith-Game
    ```
 2. `index.html` im Browser öffnen
 
