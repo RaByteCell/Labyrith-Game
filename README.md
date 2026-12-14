@@ -1,4 +1,4 @@
-# ⚔️ Dungeon Game – Ein Abenteuer im Heckenlabyrinth
+# ⚔️ Dungeon Game – Ein Abenteuer im Goblin Labyrith
 
 Ein kleines Browser-Spiel in **HTML, CSS und JavaScript**: Ein Ritter läuft durch ein Labyrinth aus Hecken, sammelt Schatztruhen und muss Goblins mit dem richtigen Wissen besiegen.
 
