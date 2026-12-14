@@ -139,5 +139,3 @@ Keine Installation nötig:
 ## 👩‍💻 Über das Projekt
 
 Entstanden im Rahmen meines Praktikums. Ziel war es, HTML, CSS und JavaScript an einem eigenen Projekt zu üben: Arrays, Funktionen, Ereignisse (Tastatur, Klick), CSS-Animationen, Ebenen mit `z-index`, Kommunikation zwischen Seite und iframe (`postMessage`) und Speichern im Browser (`localStorage`).
-
-Die Idee mit dem Labyrinth als Array, Truhen und Fragen-Goblins kam von einem Kollegen.
