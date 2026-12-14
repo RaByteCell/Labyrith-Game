@@ -5,7 +5,6 @@ Ein kleines Browser-Spiel in **HTML, CSS und JavaScript**: Ein Ritter läuft dur
 ![Screenshot vom Dungeon Game](images/screenshot.png)
 
 ▶️ **Online spielen:** [rabytecell.github.io/Dungeon-Game](https://rabytecell.github.io/Labyrith-Game/)
-_(Link funktioniert, sobald GitHub Pages aktiviert ist)_
 
 ---
 
