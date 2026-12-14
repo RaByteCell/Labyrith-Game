@@ -131,7 +131,7 @@ Keine Installation nötig:
 | --------------------------------------------- | -------------------------------------------------------------------- | ----------------------- |
 | Wiese, Weg, Büsche, Bäume, Truhe              | [Kenney – Tiny Town](https://kenney.nl/assets/tiny-town) (umgefärbt) | CC0                     |
 | Ritter, Goblins, Status-GIFs, Sounds          | selbst erstellt mit Unterstützung von Claude (Anthropic)             | –                       |
-| Bilderrahmen, Landschaft, Wolken, Boden, Baum | _Quelle hier eintragen_                                              | _Lizenz hier eintragen_ |
+| Bilderrahmen, Landschaft, Wolken, Boden, Baum | selbst erstellt mit Unterstützung von ChatGpt                        | _Lizenz hier eintragen_ |
 | Schriften _Jacquard 12_ und _Pixelify Sans_   | Google Fonts                                                         | SIL Open Font License   |
 
 ---
