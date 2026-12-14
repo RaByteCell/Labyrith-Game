@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Dungeon Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Jacquard+12&family=Pixelify+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="startseite">
+
+  <!-- Die Bühne: feste Größe 1600 x 900 Pixel, in der Mitte der Seite -->
+  <div class="szene">
+
+    <!-- Ebene 1: Landschaft -->
+    <img class="ebene landschaft" src="images/landschaft.png" alt="">
+
+    <!-- Ebene 2: Boden -->
+    <img class="ebene boden" src="images/boden.png" alt="">
+
+    <!-- Ebene 3: Schild mit Überschrift (volle Breite der Bühne) -->
+    <header class="schild">
+      <h1 id="titel">Dungeon Game</h1>
+      <p class="untertitel">~ Schatzsuche im Goblin Labyrinth ~</p>
+    </header>
+
+    <!-- Ebene 4: Wolken-Bild -->
+    <img class="ebene wolken" src="images/wolken.png" alt="">
+
+    <!-- Ebene 5: Baum links -->
+    <img class="ebene baum" src="images/baum.png" alt="">
+
+    <!-- Ebene 6: Rahmen mit Spiel, ganz vorne -->
+    <div class="rahmen-box">
+      <iframe id="spiel" src="gameframe.html"></iframe>
+      <img class="rahmen" src="images/rahmen.png" alt="">
+    </div>
+
+    <!-- Ebene 7: Pergamentrolle mit der Steuerung, links -->
+    <div class="rolle">
+      <h2>Steuerung</h2>
+
+            <div class="tasten">
+        <kbd>↑</kbd><br>
+        <kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>
+      </div>
+      <p>oder</p>
+      <div class="tasten">
+        <kbd>W</kbd><br>
+        <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+      </div>
+      <p>Damit läufst du durch das Labyrinth.</p>
+      <hr>
+
+      <p><b>Truhe</b> finden: +2 Punkte</p>
+      <p><b>Goblin</b> stellt eine Frage:<br>
+         richtig +1, falsch −1</p>
+      <p>Bei 0 Punkten ist das Spiel vorbei.</p>
+      <p><b>Ziel:</b> alle Truhen und Goblins!</p>
+    </div>
+
+    <!-- Ebene 7: Punkte-Schild rechts unten -->
+    <div class="punkte-schild">
+      <p class="punkte-titel">Punkte</p>
+      <p id="punkte-zahl">3</p>
+      <p class="rekord">Rekord: <span id="rekord-zahl">0</span></p>
+    </div>
+
+  </div>
+
+  <script>
+    // Buchstaben der Überschrift einzeln hüpfen lassen
+    const titel = document.getElementById("titel");
+    const text = titel.textContent;
+    titel.textContent = "";
+    for (let i = 0; i < text.length; i++) {
+      const span = document.createElement("span");
+      span.textContent = text[i] === " " ? "\u00A0" : text[i];
+      span.style.animationDelay = (i * 0.1) + "s";
+      titel.appendChild(span);
+    }
+
+    document.getElementById("spiel").focus();
+
+    // Punkte empfangen: Das Spiel im iframe schickt bei jeder Änderung
+    // eine Nachricht hierher (siehe spiel.js). Dann wird das Schild aktualisiert.
+    window.addEventListener("message", function (nachricht) {
+      if (nachricht.data.punkte !== undefined) {
+        const zahl = document.getElementById("punkte-zahl");
+        zahl.textContent = nachricht.data.punkte;
+
+        // kurz größer werden lassen (Animation in style.css)
+        zahl.classList.remove("hüpfen");
+        void zahl.offsetWidth;          // Trick: Animation neu starten
+        zahl.classList.add("hüpfen");
+      }
+
+      // Rekord auch anzeigen
+      if (nachricht.data.rekord !== undefined) {
+        document.getElementById("rekord-zahl").textContent = nachricht.data.rekord;
+      }
+    });
+  </script>
+</body>
+</html>

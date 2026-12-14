@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Scripts/grafik.css">
+  <link rel="stylesheet" href="Scripts/pop-ups/popup.css">
+</head>
+<body class="spielseite">
+
+  <!-- Das Labyrinth -->
+  <div id="spielfeld"></div>
+
+  <!-- Popup 1: Frage-Kampf (versteckt, bis man auf einen Goblin trifft) -->
+  <div id="battle" class="popup versteckt">
+    <div class="popup-box">
+      <p class="battle-titel">Ein Goblin versperrt dir den Weg!</p>
+      <p id="battle-frage"></p>
+      <div class="antworten">
+        <button class="antwort" onclick="antwortPruefen(0)"></button>
+        <button class="antwort" onclick="antwortPruefen(1)"></button>
+        <button class="antwort" onclick="antwortPruefen(2)"></button>
+        <button class="antwort" onclick="antwortPruefen(3)"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup 2: Status nach dem Kampf (mit GIF) -->
+  <div id="status" class="popup versteckt">
+    <div class="popup-box">
+      <img id="status-bild" src="" alt="">
+      <p id="status-titel"></p>
+      <p id="status-text"></p>
+      <button id="status-knopf" onclick="statusWeiter()">Weiter</button>
+    </div>
+  </div>
+
+  <!-- Skripte: Die Reihenfolge ist wichtig! -->
+  <script src="Scripts/lib/questions.js"></script>
+  <script src="Scripts/effekte.js"></script>
+  <script src="Scripts/sound.js"></script>
+  <script src="Scripts/map.js"></script>
+  <script src="Scripts/nebel.js"></script>
+  <script src="Scripts/grafik.js"></script>
+  <script src="Scripts/pop-ups/question-battle.js"></script>
+  <script src="Scripts/pop-ups/status.js"></script>
+  <script src="Scripts/monster.js"></script>
+  <script src="Scripts/held.js"></script>
+  <script src="Scripts/spiel.js"></script>
+</body>
+</html>
