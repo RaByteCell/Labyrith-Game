@@ -1,0 +1,91 @@
+/* ===== FENSTER (Frage und Ergebnis) ===== */
+
+/* Dunkler Hintergrund hinter jedem Fenster */
+.fenster {
+  position: fixed;
+  inset: 0;
+  z-index: 100;               /* immer ganz oben, auch über dem Nebel */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 10, 5, 0.55);
+}
+
+/* Fenster ausblenden. "!important" gewinnt gegen "display: flex" oben. */
+.versteckt {
+  display: none !important;
+}
+
+/* Das Fenster selbst – wie ein Stück Pergament */
+.fenster-box {
+  width: 70%;
+  max-width: 560px;
+  padding: 20px 26px;
+  color: var(--braun);
+  text-align: center;
+  background: #f3e2b8;
+  border: 5px solid #5a3a1a;
+  box-shadow: inset 0 0 0 3px #c9a46a, 6px 6px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Holz-Knöpfe */
+.fenster button {
+  padding: 10px;
+  font-size: 18px;
+  color: var(--gold);
+  background: #7a4e22;
+  border: 3px solid var(--braun);
+  cursor: pointer;
+}
+.fenster button:hover {
+  background: var(--holz);
+}
+
+
+/* ===== Frage-Fenster ===== */
+
+.fenster-hinweis {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #8a2d1a;
+}
+
+#frage-text {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+/* 4 Antworten, je 2 nebeneinander */
+.antworten {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+
+/* ===== Ergebnis-Fenster ===== */
+
+#status-bild {
+  width: 128px;
+  height: 128px;
+}
+
+#status-titel {
+  margin: 6px 0 4px;
+  font-size: 34px;
+}
+
+#status-text {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+#status-knopf {
+  min-width: 180px;
+}
+
+/* Farbe der Überschrift je nach Ergebnis */
+.gewonnen #status-titel { color: #2f7a2a; }
+.verloren #status-titel { color: #b0412a; }
+.gameover #status-titel { color: #5a1a10; }
+.clear    #status-titel { color: #b8860b; }

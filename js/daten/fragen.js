@@ -9,6 +9,7 @@
 //             0 = erste Antwort, 1 = zweite, 2 = dritte, 3 = vierte
 //
 // Neue Fragen einfach unten dazuschreiben (Komma nicht vergessen).
+// Die Fragen werden in kampf.js gestellt.
 
 const fragen = [
   // --- Mathe ---

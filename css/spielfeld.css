@@ -1,0 +1,120 @@
+/* ===== SPIELFELD (spielfeld.html) =====
+   Kacheln, Figuren, Nebel und Animationen. */
+
+body {
+  overflow: hidden;
+  image-rendering: pixelated;   /* alle Pixel-Bilder bleiben scharf */
+}
+
+#spielfeld {
+  display: grid;                /* Spalten und Zeilen setzt zeichnen.js */
+  width: 100vw;
+  height: 100vh;
+}
+
+
+/* ===== Kacheln (Boden) ===== */
+
+.kachel {
+  position: relative;           /* damit Figuren und Nebel darin liegen */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Busch und Bäume: zwei Bilder übereinander.
+   Erster Wert = oberes Bild (Busch/Baum), zweiter Wert = Wiese darunter. */
+.klein  { background-size: 60%, cover; }                 /* runder Busch */
+.mittel { background-size: 85%, cover;                   /* kleiner Baum */
+          background-position: center bottom 8%, center; }
+.hoch   { background-size: auto 100%, cover;             /* hoher Baum */
+          background-position: center bottom, center; }
+
+
+/* ===== Figuren (Held, Truhe, Goblin) ===== */
+
+.figur {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;            /* ganzes Bild sichtbar, nicht verzerrt */
+  object-position: center bottom; /* steht unten auf dem Weg */
+}
+
+.truhe .figur {
+  padding: 12%;                   /* Truhe etwas kleiner als das Feld */
+  box-sizing: border-box;
+}
+
+.gespiegelt {
+  transform: scaleX(-1);          /* schaut in die andere Richtung */
+}
+
+
+/* ===== Nebel ===== */
+
+/* Ein dunkles Feld über ALLEM (auch über Figuren) */
+.nebel::before {
+  content: "";
+  position: absolute;
+  inset: -1px;                    /* 1 Pixel größer, damit keine Lücken entstehen */
+  z-index: 2;
+  background: #1e2a1c;
+}
+
+
+/* ===== Animationen (werden von effekte.js eingeschaltet) ===== */
+
+/* Goblin hüpft: 2 Sprünge à 0,3 s.
+   Bewegt "top" statt "transform", damit das Spiegeln erhalten bleibt. */
+.goblin-huepft {
+  animation: goblin-huepft 0.3s ease-in-out 2;
+}
+@keyframes goblin-huepft {
+  50% { top: -20%; }
+}
+
+/* Truhe wackelt von unten aus */
+.truhe-wackelt {
+  transform-origin: center bottom;
+  animation: truhe-wackelt 0.6s;
+}
+@keyframes truhe-wackelt {
+  20% { transform: rotate(-10deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(6deg); }
+}
+
+/* Ganzes Spielfeld bebt bei falscher Antwort */
+.feld-bebt {
+  animation: feld-bebt 0.5s;
+}
+@keyframes feld-bebt {
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+/* "+2" oder "-1" fliegt nach oben und verschwindet */
+.punkte-effekt {
+  position: fixed;
+  bottom: 9%;
+  left: 50%;
+  z-index: 100;                   /* über dem Nebel */
+  font-size: 34px;
+  color: #7dff7d;
+  text-shadow: 2px 2px 0 #1a3a1a;
+  pointer-events: none;
+  animation: hochfliegen 1s forwards;
+}
+.punkte-effekt.minus {
+  color: #ff7d6b;
+  text-shadow: 2px 2px 0 #3a1a1a;
+}
+@keyframes hochfliegen {
+  from { transform: translate(-50%, 0);     opacity: 1; }
+  to   { transform: translate(-50%, -60px); opacity: 0; }
+}

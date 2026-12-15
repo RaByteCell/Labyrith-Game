@@ -51,39 +51,42 @@ Antworten im Frage-Fenster werden mit der Maus angeklickt.
 
 ```
 Dungeon/
-├── index.html              Startseite: Szene, Schilder, Rahmen
-├── gameframe.html          das eigentliche Spiel (im Rahmen als iframe)
-├── style.css               Aussehen der Startseite
+├── index.html            Startseite: Szene, Schilder, Rahmen
+├── spielfeld.html        das eigentliche Spiel (im Rahmen als iframe)
 │
-├── Scripts/
-│   ├── lib/
-│   │   └── questions.js    Fragensammlung
-│   ├── pop-ups/
-│   │   ├── popup.css       Aussehen der Fenster
-│   │   ├── question-battle.js   Frage-Fenster
-│   │   └── status.js       Ergebnis-Fenster mit GIF
-│   ├── grafik.css          Aussehen des Spielfelds und Effekte
-│   ├── effekte.js          Wackeln, Hüpfen, +2 / −1
-│   ├── sound.js            Töne abspielen
-│   ├── map.js              Labyrinthe, was wo steht
-│   ├── nebel.js            Sichtweite des Ritters
-│   ├── grafik.js           Bilder auswählen und Spielfeld zeichnen
-│   ├── monster.js          Regeln beim Goblin-Kampf
-│   ├── held.js             Bewegung des Ritters
-│   └── spiel.js            Punkte, Rekord, Start und Neustart
+├── css/
+│   ├── basis.css         Farben und Schrift für beide Seiten
+│   ├── startseite.css    Szene, Holzschilder, Rolle, Rahmen
+│   ├── spielfeld.css     Kacheln, Figuren, Nebel, Animationen
+│   └── fenster.css       Frage- und Ergebnis-Fenster
+│
+├── js/
+│   ├── daten/
+│   │   ├── fragen.js     alle Fragen der Goblins
+│   │   └── labyrinthe.js die Labyrinth-Vorlagen
+│   ├── startseite.js     hüpfender Titel, Punkte-Schild
+│   ├── karte.js          Karte bauen, Figuren verteilen
+│   ├── nebel.js          was der Held schon gesehen hat
+│   ├── zeichnen.js       Bilder auswählen und Spielfeld zeichnen
+│   ├── effekte.js        Animationen und Töne
+│   ├── fenster.js        Fenster öffnen und schließen
+│   ├── kampf.js          Fragen stellen und Antwort prüfen
+│   ├── held.js           Bewegung mit Pfeiltasten / WASD
+│   └── spiel.js          Punkte, Rekord, Start und Neustart
 │
 ├── images/
-│   ├── tiles/              Wiese, Weg, Büsche, Bäume, Truhe, Ritter
-│   ├── goblins/            8 Goblins
-│   ├── status/             GIFs für die Fenster
-│   └── …                   Landschaft, Wolken, Boden, Baum, Rahmen
+│   ├── tiles/            Wiese, Weg, Büsche, Bäume, Truhe, Held
+│   ├── goblins/          8 Goblins
+│   ├── status/           GIFs für das Ergebnis-Fenster
+│   └── …                 Landschaft, Wolken, Boden, Baum, Rahmen
 │
-└── sounds/                 Soundeffekte (.wav)
+└── sounds/               Soundeffekte (.wav)
 ```
 
-**Aufbau:** Jede Datei hat eine Aufgabe. Die Regeln (`map.js`, `monster.js`, `held.js`, `spiel.js`) sind getrennt vom Aussehen (`grafik.js`, CSS-Dateien) und von den Fenstern (`pop-ups`).
-
-Die Punkte werden im Spiel (`gameframe.html`) gezählt und per `postMessage` an die Startseite geschickt. Dort stehen sie auf dem Holzschild.
+**Aufbau:**
+- **Daten** (`js/daten/`) sind getrennt vom Code. Neue Fragen oder Labyrinthe trägt man ein, ohne den Rest anzufassen.
+- **Regeln** (`karte.js`, `kampf.js`, `held.js`, `spiel.js`) sind getrennt vom **Aussehen** (`zeichnen.js`, `effekte.js`, `fenster.js`, CSS).
+- Die Punkte werden im Spiel (`spielfeld.html`) gezählt und per `postMessage` an die Startseite geschickt. Dort stehen sie auf dem Holzschild.
 
 ---
 
@@ -103,14 +106,15 @@ Keine Installation nötig:
 
 | Was                               | Wo                          | Variable                                           |
 | --------------------------------- | --------------------------- | -------------------------------------------------- |
-| Fragen hinzufügen                 | `Scripts/lib/questions.js`  | Liste `fragen`                                     |
-| Startpunkte                       | `Scripts/spiel.js`          | `START_PUNKTE`                                     |
-| Anzahl Truhen / Goblins           | `Scripts/map.js`            | `ANZAHL_TRUHEN`, `ANZAHL_GOBLINS`                  |
-| neue Labyrinthe                   | `Scripts/map.js`            | `labyrinth1`, `labyrinth2`, … und `alleLabyrinthe` |
-| Sichtweite im Nebel               | `Scripts/nebel.js`          | `SICHTWEITE`                                       |
-| Lautstärke                        | `Scripts/sound.js`          | `LAUTSTAERKE`                                      |
-| Wie oft Büsche, Bäume, Wiese      | `Scripts/grafik.js`         | `buschBilder`                                      |
-| Fenster schließt automatisch nach | `Scripts/pop-ups/status.js` | `AUTO_SCHLIESSEN`                                  |
+| Fragen hinzufügen | `js/daten/fragen.js` | Liste `fragen` |
+| neue Labyrinthe | `js/daten/labyrinthe.js` | Liste `labyrinthe` |
+| Startpunkte | `js/spiel.js` | `START_PUNKTE` |
+| Anzahl Truhen / Goblins | `js/karte.js` | `ANZAHL_TRUHEN`, `ANZAHL_GOBLINS` |
+| Sichtweite im Nebel | `js/nebel.js` | `SICHTWEITE` |
+| Lautstärke | `js/effekte.js` | `LAUTSTAERKE` |
+| Wie oft Büsche, Bäume, Wiese | `js/zeichnen.js` | `buschBilder` |
+| Fenster schließt automatisch nach | `js/fenster.js` | `AUTO_SCHLIESSEN` |
+| Farben der Holzschilder | `css/basis.css` | `--holz`, `--gold` … |
 
 **Neue Frage**, Beispiel:
 

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/basis.css">
+  <link rel="stylesheet" href="css/spielfeld.css">
+  <link rel="stylesheet" href="css/fenster.css">
+</head>
+<body>
+
+  <!-- Das Labyrinth (wird von zeichnen.js gefüllt) -->
+  <div id="spielfeld"></div>
+
+  <!-- Fenster 1: Ein Goblin stellt eine Frage -->
+  <div id="frage-fenster" class="fenster versteckt">
+    <div class="fenster-box">
+      <p class="fenster-hinweis">Ein Goblin versperrt dir den Weg!</p>
+      <p id="frage-text"></p>
+      <div class="antworten">
+        <button class="antwort" onclick="antwortPruefen(0)"></button>
+        <button class="antwort" onclick="antwortPruefen(1)"></button>
+        <button class="antwort" onclick="antwortPruefen(2)"></button>
+        <button class="antwort" onclick="antwortPruefen(3)"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fenster 2: Ergebnis (mit GIF) -->
+  <div id="status-fenster" class="fenster versteckt">
+    <div class="fenster-box">
+      <img id="status-bild" src="" alt="">
+      <p id="status-titel"></p>
+      <p id="status-text"></p>
+      <button id="status-knopf" onclick="statusWeiter()">Weiter</button>
+    </div>
+  </div>
+
+  <!-- Skripte: Die Reihenfolge ist wichtig, spiel.js kommt zuletzt! -->
+  <script src="js/daten/fragen.js"></script>
+  <script src="js/daten/labyrinthe.js"></script>
+  <script src="js/karte.js"></script>
+  <script src="js/nebel.js"></script>
+  <script src="js/zeichnen.js"></script>
+  <script src="js/effekte.js"></script>
+  <script src="js/fenster.js"></script>
+  <script src="js/kampf.js"></script>
+  <script src="js/held.js"></script>
+  <script src="js/spiel.js"></script>
+</body>
+</html>

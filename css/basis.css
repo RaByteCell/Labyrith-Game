@@ -1,0 +1,25 @@
+/* ===== BASIS =====
+   Gilt für beide Seiten (index.html und spielfeld.html).
+   Die Farben stehen hier nur EINMAL. Wer eine Farbe ändern will,
+   ändert sie hier – und sie ändert sich überall. */
+
+:root {
+  --holz:        #9c6630;   /* Holzbretter */
+  --holz-fuge:   #8a5826;   /* Fugen zwischen den Brettern */
+  --holz-hell:   #b77b3e;   /* helle Kante */
+  --holz-dunkel: #4a2c12;   /* dunkler Rand */
+  --braun:       #3b1f0a;   /* Umrisse, Schrift auf Pergament */
+  --creme:       #f3dfb0;   /* normale Schrift auf Holz */
+  --gold:        #ffe9a8;   /* hervorgehobene Schrift auf Holz */
+}
+
+body {
+  margin: 0;
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Knöpfe und Tasten übernehmen sonst nicht die Schrift der Seite */
+button,
+kbd {
+  font: inherit;
+}

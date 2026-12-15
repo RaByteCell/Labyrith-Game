@@ -1,0 +1,288 @@
+/* ===== STARTSEITE (index.html) =====
+   Die Bühne ist 1600 x 900 Pixel groß und steht in der Mitte.
+   Ebenen von hinten nach vorne (z-index):
+   1 Landschaft · 2 Boden · 3 Schild · 4 Wolken · 5 Baum · 6 Rahmen · 7 Rolle und Punkte */
+
+.startseite {
+  min-height: 100vh;
+  display: grid;
+  place-items: center; /* Bühne in der Mitte */
+  /* rund um die Bühne: Himmel oben, Wald unten */
+  background: linear-gradient(#7fa6f8, #b4d4fb 55%, #5f8a5e 75%, #3e6b4a);
+}
+
+.szene {
+  position: relative;
+  width: 1600px;
+  height: 900px;
+  overflow: hidden;
+  /* der Himmel hinter allen Bildern */
+  background: linear-gradient(
+    #7fa6f8,
+    #7babfd 21%,
+    #8fbffd 34%,
+    #b0d2fc 48%,
+    #c2dcf8 68%,
+    #5f8a5e 78%,
+    #3e6b4a
+  );
+}
+
+/* ===== Bild-Ebenen ===== */
+
+.ebene {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none; /* Klicks gehen durch die Bilder hindurch */
+}
+
+.landschaft {
+  top: 0;
+  height: 100%;
+  z-index: 1;
+}
+.boden {
+  bottom: 0;
+  z-index: 2;
+}
+.wolken {
+  top: 63px;
+  height: 100%;
+  z-index: 4;
+}
+.baum {
+  top: 0;
+  height: 100%;
+  z-index: 5;
+}
+
+/* ===== Rahmen mit Spiel ===== */
+
+.rahmen-box {
+  position: absolute;
+  left: 245px; /* (1600 - 1110) / 2 = in der Mitte */
+  bottom: 18px;
+  width: 1110px;
+  height: 728px;
+  z-index: 6;
+}
+
+/* Das Spiel reicht bis UNTER das Holz vom Rahmen,
+   so schließt es bündig mit dem Rahmen ab */
+#spiel {
+  position: absolute;
+  left: 58px;
+  top: 51px;
+  width: 994px;
+  height: 657px;
+  border: none;
+  background: #3f7a2a;
+}
+
+.rahmen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Klicks gehen durch zum Spiel */
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
+}
+
+/* ===== Gemeinsames Aussehen der Holzschilder ===== */
+
+/* Holzbretter (für Titel-Schild, Rolle und Punkte-Schild) */
+.holz {
+  color: var(--creme);
+  text-align: center;
+  background: repeating-linear-gradient(
+    var(--holz) 0 14px,
+    var(--holz-fuge) 14px 16px
+  );
+}
+
+/* Dunkle Umrandung um Schrift. "em" = relativ zur Schriftgröße,
+   so passt die Umrandung bei großer und kleiner Schrift. */
+.umrandet {
+  margin: 0;
+  color: var(--gold);
+  text-shadow:
+    0.05em 0 0 var(--braun),
+    -0.05em 0 0 var(--braun),
+    0 0.05em 0 var(--braun),
+    0 -0.05em 0 var(--braun),
+    0.07em 0.08em 0 var(--braun);
+}
+
+/* Gotische Pixel-Schrift für Überschriften */
+#titel,
+.rolle h2 {
+  font-family: "Jacquard 12", serif;
+  font-weight: normal;
+}
+
+/* ===== Titel-Schild oben ===== */
+
+.schild {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 3; /* vor der Landschaft, hinter Wolken und Baum */
+  padding: 8px 0 12px;
+  font-size: 24px;
+  border-bottom: 6px solid var(--holz-dunkel);
+  box-shadow:
+    inset 0 -4px 0 var(--holz-hell),
+    0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.schild p {
+  margin: 2px 0 0;
+}
+
+#titel {
+  font-size: 80px;
+  line-height: 1;
+}
+
+/* Jeder Buchstabe hüpft (startseite.js steckt jeden in ein <span>) */
+#titel span {
+  display: inline-block;
+  white-space: pre; /* sonst verschwindet das Leerzeichen */
+  animation: buchstabe-huepft 1.8s ease-in-out infinite;
+}
+
+@keyframes buchstabe-huepft {
+  30% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(0);
+  }
+}
+
+/* ===== Rolle und Punkte-Schild: gleicher Rand und Schatten ===== */
+
+.rolle,
+.punkte-schild {
+  position: absolute;
+  z-index: 7; /* ganz vorne */
+  box-shadow:
+    inset 0 0 0 3px var(--holz-hell),
+    6px 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ===== Rolle links (Steuerung) ===== */
+
+.rolle {
+  left: 16px;
+  top: 250px;
+  width: 168px;
+  padding: 26px 16px 22px;
+  font-size: 15px;
+  line-height: 1.3;
+  border-left: 6px solid var(--holz-dunkel);
+  border-right: 6px solid var(--holz-dunkel);
+}
+
+/* Die zwei Rollen oben und unten */
+.rolle::before,
+.rolle::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  height: 18px;
+  border-radius: 9px;
+  background: linear-gradient(var(--holz-hell), #7a4e22 60%, #5a3a1a);
+  border: 3px solid var(--braun);
+}
+.rolle::before {
+  top: -12px;
+}
+.rolle::after {
+  bottom: -12px;
+}
+
+.rolle h2 {
+  margin-bottom: 10px;
+  font-size: 36px;
+}
+
+.rolle p {
+  margin: 6px 0;
+}
+.rolle b {
+  color: var(--gold);
+}
+
+.rolle hr {
+  border: none;
+  border-top: 2px dashed var(--holz-hell);
+  margin: 12px 0;
+}
+
+/* Tasten aus dunklem Holz */
+.rolle kbd {
+  display: inline-block;
+  width: 26px;
+  margin: 2px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--gold);
+  background: #5a3a1a;
+  border: 2px solid var(--braun);
+  border-bottom-width: 4px; /* sieht aus wie eine echte Taste */
+  border-radius: 4px;
+}
+
+/* ===== Punkte-Schild rechts unten ===== */
+
+.punkte-schild {
+  right: 28px;
+  bottom: 50px;
+  width: 190px;
+  padding: 10px 0 6px;
+  font-size: 18px;
+  border: 6px solid var(--holz-dunkel);
+}
+
+.punkte-schild p {
+  margin: 0;
+}
+.punkte-schild p:first-child {
+  font-size: 26px;
+}
+
+/* Zwei Holzpfosten unter dem Schild */
+.punkte-schild::before,
+.punkte-schild::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 16px;
+  height: 64px;
+  background: #6b4420;
+  border: 4px solid var(--holz-dunkel);
+  border-top: none;
+}
+.punkte-schild::before {
+  left: 30px;
+}
+.punkte-schild::after {
+  right: 30px;
+}
+
+#punkte-zahl {
+  font-size: 72px;
+  line-height: 1;
+}
+
+/* Zahl wird kurz größer, wenn sich die Punkte ändern */
+.zahl-springt {
+  animation: zahl-springt 0.4s;
+}
+@keyframes zahl-springt {
+  40% {
+    transform: scale(1.4);
+  }
+}
